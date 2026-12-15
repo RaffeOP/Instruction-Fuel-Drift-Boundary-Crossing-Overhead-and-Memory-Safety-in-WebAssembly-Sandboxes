@@ -22,12 +22,12 @@
     "wasmtime-cranelift": {
       "cells": 200,
       "a_adv": 34.36517783531019,
-      "psi_cv": 0.9423248074767187
+      "psi_cv": 0.9421899510028979
     },
     "wasmtime-winch": {
       "cells": 200,
       "a_adv": 10.094680617694388,
-      "psi_cv": 0.5422380335086164
+      "psi_cv": 0.542501402835158
     },
     "wasmedge-aot": {
       "cells": 200,
@@ -37,17 +37,17 @@
     "wasmedge-interp": {
       "cells": 200,
       "a_adv": 1.5622963895770203,
-      "psi_cv": 0.09108885742972374
+      "psi_cv": 0.09073640807602804
     },
     "wasmer-cranelift-metered": {
       "cells": 200,
       "a_adv": 38.011702008839436,
-      "psi_cv": 0.9547592881518983
+      "psi_cv": 0.9546646765461158
     },
     "wasmer-llvm-metered": {
       "cells": 200,
       "a_adv": 23.507217994014663,
-      "psi_cv": 1.009026974483404
+      "psi_cv": 1.0048924184232404
     },
     "wasmer-singlepass-metered": {
       "cells": 200,

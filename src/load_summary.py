@@ -56,16 +56,29 @@ def cell_window_loads(runner: str, samples: pd.DataFrame) -> pd.Series:
         fields = line.split()
         if len(fields) >= 3 and fields[1] == "START" and fields[2] == runner:
             start = int(fields[0])
+    strict_win = {}
+    win_csv = R4 / "strict_rerun_windows.csv"
+    if win_csv.exists():
+        plan = pd.read_csv(ROOT / "data" / "timing_plan.csv")
+        for _, r in pd.read_csv(win_csv).iterrows():
+            if r["runner"] == runner:
+                strict_win[(r["opt_level"], r["kernel"])] = float(r["max_load1"])
+        cell_keys = list(zip(plan["opt_level"], plan["kernel"]))
+    else:
+        cell_keys = []
     loads = []
     previous = start if start is not None else (stamps[0] if stamps else 0)
     times = samples["unix_time"].to_numpy()
     values = samples["load1"].to_numpy()
-    for stamp in stamps:
-        inside = values[(times > previous) & (times <= stamp)]
-        if len(inside) == 0:
-            earlier = values[times <= stamp]
-            inside = earlier[-1:] if len(earlier) else values[:1]
-        loads.append(inside.max())
+    for idx, stamp in enumerate(stamps):
+        if idx < len(cell_keys) and cell_keys[idx] in strict_win:
+            loads.append(strict_win[cell_keys[idx]])
+        else:
+            inside = values[(times > previous) & (times <= stamp)]
+            if len(inside) == 0:
+                earlier = values[times <= stamp]
+                inside = earlier[-1:] if len(earlier) else values[:1]
+            loads.append(inside.max())
         previous = stamp
     return pd.Series(loads, dtype=float)
 
