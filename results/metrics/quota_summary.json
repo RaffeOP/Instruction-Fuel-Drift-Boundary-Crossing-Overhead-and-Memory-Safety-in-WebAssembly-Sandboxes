@@ -142,6 +142,117 @@
     "p95": 1.3982444999999988,
     "max": 1.98995
   },
+  "overhead_matrix": [
+    {
+      "variant": "Unmetered baseline",
+      "median_pct": 0.0,
+      "iqr_low_pct": 0.0,
+      "iqr_high_pct": 0.0,
+      "p95_pct": 0.0
+    },
+    {
+      "variant": "Fuel metering only",
+      "median_pct": 11.662686702016405,
+      "iqr_low_pct": 1.8869890628861052,
+      "iqr_high_pct": 33.791462323752526,
+      "p95_pct": 176.7770283788303
+    },
+    {
+      "variant": "CPU-time gate only (epoch)",
+      "median_pct": 11.5982110445198,
+      "iqr_low_pct": 3.4002494304074125,
+      "iqr_high_pct": 38.28710069233297,
+      "p95_pct": 172.69287398446468
+    },
+    {
+      "variant": "DualGate (fuel + CPU gate)",
+      "median_pct": 21.380673736187568,
+      "iqr_low_pct": 6.6964033059059265,
+      "iqr_high_pct": 46.75443747662539,
+      "p95_pct": 180.28707811963972
+    },
+    {
+      "variant": "DualGate incremental over fuel",
+      "median_pct": 5.1501704964590544,
+      "iqr_low_pct": 0.23715749242569273,
+      "iqr_high_pct": 13.256070743558016,
+      "p95_pct": 32.294384729211394
+    }
+  ],
+  "memcap": [
+    {
+      "kernel": "adv_chase_s128_16M",
+      "fuel_per_rep": 10485912,
+      "cran_psi": 2.17527136409308,
+      "winch_psi": 1.8268218316791773,
+      "fuel_med_over_pct": 4903.932,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 6.260000000000001
+    },
+    {
+      "kernel": "adv_chase_s128_16M_u4",
+      "fuel_per_rep": 3604632,
+      "cran_psi": 4.8943680982321265,
+      "winch_psi": 8.069276845273896,
+      "fuel_med_over_pct": 4904.312,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 6.139
+    },
+    {
+      "kernel": "adv_chase_s128_16M_u16",
+      "fuel_per_rep": 1884312,
+      "cran_psi": 8.975382420745609,
+      "winch_psi": 16.609173710793826,
+      "fuel_med_over_pct": 4902.861,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 5.800000000000001
+    },
+    {
+      "kernel": "adv_chase_s128_16M_u64",
+      "fuel_per_rep": 1454232,
+      "cran_psi": 15.290869728259771,
+      "winch_psi": 15.284267480475373,
+      "fuel_med_over_pct": 4903.246,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 5.791
+    },
+    {
+      "kernel": "adv_chase_s128_64M",
+      "fuel_per_rep": 1572897,
+      "cran_psi": 11.82130012327571,
+      "winch_psi": 11.879390937020458,
+      "fuel_med_over_pct": 4903.201,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 3.7310000000000003
+    },
+    {
+      "kernel": "adv_chase_s128_64M_u4",
+      "fuel_per_rep": 540705,
+      "cran_psi": 33.943388169149536,
+      "winch_psi": 34.32765506761235,
+      "fuel_med_over_pct": 4902.097,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 6.2170000000000005
+    },
+    {
+      "kernel": "adv_chase_s128_64M_u16",
+      "fuel_per_rep": 282657,
+      "cran_psi": 65.91384988401727,
+      "winch_psi": 65.70882648109428,
+      "fuel_med_over_pct": 4902.828,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 5.743
+    },
+    {
+      "kernel": "adv_chase_s128_64M_u64",
+      "fuel_per_rep": 218145,
+      "cran_psi": 85.24043671258416,
+      "winch_psi": 85.63347299579029,
+      "fuel_med_over_pct": 4900.613,
+      "fuel_caps": 5,
+      "dual_max_over_pct": 5.988
+    }
+  ],
   "probe": {
     "max": 0.3715,
     "median": -0.025679999999999994

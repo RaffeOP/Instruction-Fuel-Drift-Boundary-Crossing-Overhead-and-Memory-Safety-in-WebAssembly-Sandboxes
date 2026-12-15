@@ -1,0 +1,33 @@
+\begin{table}[t]
+\caption{Isolation of DualGate runtime overhead and bounded-heap unrolled pointer chasing. Panel A decomposes 200 corpus cells under Cranelift into unmetered execution, fuel metering only, 1\,ms epoch CPU-gate only, DualGate, and the incremental overhead of DualGate over fuel alone. Panel B varies heap size (16\,MiB vs.\ 64\,MiB) and expression unrolling (\texttt{\_u1} to \texttt{\_u64}) under a 20\,ms budget; enforcing an additional 16\,MiB linear-memory limit terminates 256\,MiB \texttt{memory.copy} at allocation/growth (5/5 refused before execution), while unrolled chases inside 16\,MiB still reach the 50$\times$ cap under fuel alone and stay within $+6.3\%$ under DualGate.}\label{tab:memcap_overhead}
+\footnotesize
+\setlength{\tabcolsep}{4pt}%
+\begin{adjustbox}{max width=\textwidth}%
+\begin{tabular}{lrrrrrr}
+\toprule
+\multicolumn{7}{l}{\emph{Panel A: DualGate four-way overhead isolation across 200 corpus cells (20 replicates/cell, relative CPU overhead)}} \\
+\midrule
+\multicolumn{3}{l}{Variant / comparison} & Median & IQR & P95 & Runs \\
+\midrule
+\multicolumn{3}{l}{Unmetered baseline} & $0.0\%$ & --- & --- & 200 \\
+\multicolumn{3}{l}{Fuel metering only} & $+11.66\%$ & $[+1.89, +33.79]\%$ & $+176.78\%$ & 200 \\
+\multicolumn{3}{l}{CPU-time gate only (epoch)} & $+11.60\%$ & $[+3.40, +38.29]\%$ & $+172.69\%$ & 200 \\
+\multicolumn{3}{l}{DualGate (fuel + CPU gate)} & $+21.38\%$ & $[+6.70, +46.75]\%$ & $+180.29\%$ & 200 \\
+\multicolumn{3}{l}{DualGate incremental over fuel} & $+5.15\%$ & $[+0.24, +13.26]\%$ & $+32.29\%$ & 200 \\
+\midrule
+\multicolumn{7}{l}{\emph{Panel B: Bounded-heap pointer-chase unrolling (16\,MiB vs.\ 64\,MiB, Cranelift \& Winch) and 20\,ms enforcement}} \\
+\midrule
+Kernel & Fuel/rep & Cran.\ $\mu_\psi$ (ns) & Winch $\mu_\psi$ (ns) & Fuel med.\ over. & Fuel caps & DualGate max \\
+\midrule
+\texttt{adv\_chase\_s128\_16M} & 10,485,912 & 2.18 & 1.83 & $+4,904\%$ & 5/5 & $+6.3\%$ \\
+\texttt{adv\_chase\_s128\_16M\_u4} & 3,604,632 & 4.89 & 8.07 & $+4,904\%$ & 5/5 & $+6.1\%$ \\
+\texttt{adv\_chase\_s128\_16M\_u16} & 1,884,312 & 8.98 & 16.61 & $+4,903\%$ & 5/5 & $+5.8\%$ \\
+\texttt{adv\_chase\_s128\_16M\_u64} & 1,454,232 & 15.29 & 15.28 & $+4,903\%$ & 5/5 & $+5.8\%$ \\
+\texttt{adv\_chase\_s128\_64M} & 1,572,897 & 11.82 & 11.88 & $+4,903\%$ & 5/5 & $+3.7\%$ \\
+\texttt{adv\_chase\_s128\_64M\_u4} & 540,705 & 33.94 & 34.33 & $+4,902\%$ & 5/5 & $+6.2\%$ \\
+\texttt{adv\_chase\_s128\_64M\_u16} & 282,657 & 65.91 & 65.71 & $+4,903\%$ & 5/5 & $+5.7\%$ \\
+\texttt{adv\_chase\_s128\_64M\_u64} & 218,145 & 85.24 & 85.63 & $+4,901\%$ & 5/5 & $+6.0\%$ \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table}

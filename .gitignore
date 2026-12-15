@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+
+# Rust & C build intermediates
+rust_harness/target/
+rust_harness/wasi_guest/target/
+kernels/build_obj/
+
+# LaTeX build intermediates (keep tracked main.blg and main.pdf)
+*.aux
+*.bbl
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+paper/*.aux
+paper/*.bbl
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.xdv

@@ -1,14 +1,16 @@
 //! Wasmer runs with the official deterministic metering middleware (one fuel unit per
 //! WebAssembly operator). Records fuel consumed by each run(reps) call alongside on-CPU time.
 
-use std::fs::{self, File};
-use std::io::{BufRead, BufReader, Write};
+use std::fs::File;
+use std::io::Write;
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Instant;
 
 #[path = "../hwcount.rs"]
 mod hwcount;
+#[path = "../plan.rs"]
+mod plan;
 
 use wasmer::sys::{Cranelift, EngineBuilder, LLVM, Singlepass};
 use wasmer::{Extern, Function, FunctionType, Imports, Instance, Module, Store, Type, TypedFunction, Value};
@@ -97,9 +99,8 @@ fn timed_replicate(store: &mut Store, instance: &Instance, run: &TypedFunction<i
 }
 
 /// Times one plan row: compiles the module, checks its checksum, warms up, and writes the replicates.
-fn run_cell(backend: &str, runtime: &str, row: &[&str], replicates: u32, writer: &mut impl Write) {
-    let (kernel, group, opt, path, reps) = (row[0], row[1], row[2], row[3], row[4]);
-    let bytes = fs::read(path).expect("module");
+fn run_cell(backend: &str, runtime: &str, cell: &plan::Cell, replicates: u32, load_gate: f64, writer: &mut impl Write) {
+    let bytes = std::fs::read(&cell.path).expect("module");
     let mut store = metered_store(backend);
     let module = Module::new(&store, &bytes).expect("compile");
     let imports = stubs(&mut store, &module);
@@ -109,35 +110,35 @@ fn run_cell(backend: &str, runtime: &str, row: &[&str], replicates: u32, writer:
     let check = instance.exports.get_typed_function::<(), i64>(&store, "check").expect("check");
     let checksum = check.call(&mut store).expect("check call");
     set_remaining_points(&mut store, &instance, FUEL_BUDGET);
-    let r: i32 = reps.parse().unwrap();
+    let r = cell.reps as i32;
     for _ in 0..WARMUP {
         set_remaining_points(&mut store, &instance, FUEL_BUDGET);
         run.call(&mut store, r).expect("warmup");
     }
     for replicate in 0..replicates {
+        plan::wait_for_quiet(load_gate);
         let m = timed_replicate(&mut store, &instance, &run, r);
-        writeln!(writer, "{runtime},{opt},{kernel},{group},{replicate},{reps},{},{},{},{checksum},{},{}",
-                 m.fuel, m.cpu, m.wall, m.cycles, m.instructions).unwrap();
+        writeln!(writer, "{runtime},{},{},{},{replicate},{},{},{},{},{checksum},{},{}",
+                 cell.opt_level, cell.key, cell.group, cell.reps, m.fuel, m.cpu, m.wall, m.cycles, m.instructions).unwrap();
     }
     writer.flush().unwrap();
-    eprintln!("done {backend} {opt} {kernel}");
+    eprintln!("done {backend} {} {}", cell.opt_level, cell.key);
 }
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let get = |flag: &str| args.iter().position(|a| a == flag).map(|i| args[i + 1].clone()).expect(flag);
     let backend = get("--backend");
-    let plan = get("--plan");
+    let plan_path = get("--plan");
     let out = get("--out");
     let replicates: u32 = get("--replicates").parse().unwrap();
+    let load_gate: f64 = args.iter().position(|a| a == "--load-gate").map(|i| args[i + 1].parse().unwrap()).unwrap_or(3.0);
     let runtime = format!("wasmer-{backend}-metered");
-    let reader = BufReader::new(File::open(&plan).expect("plan"));
-    if let Some(parent) = Path::new(&out).parent() { fs::create_dir_all(parent).unwrap(); }
+    let cells = plan::load(Path::new(&plan_path)).expect("plan");
+    if let Some(parent) = Path::new(&out).parent() { std::fs::create_dir_all(parent).unwrap(); }
     let mut writer = File::create(&out).expect("out");
     writeln!(writer, "runtime,opt_level,kernel,group,replicate,reps,fuel,cpu_ns,wall_ns,checksum,cycles,instructions").unwrap();
-    for line in reader.lines().skip(1) {
-        let line = line.unwrap();
-        let row: Vec<&str> = line.split(',').collect();
-        run_cell(&backend, &runtime, &row, replicates, &mut writer);
+    for cell in &cells {
+        run_cell(&backend, &runtime, cell, replicates, load_gate, &mut writer);
     }
 }

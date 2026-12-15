@@ -74,6 +74,7 @@ fn run_cell(backend: &str, cell: &Cell, options: &Options, writer: &mut impl Wri
         run.call(&mut store, cell.reps as i32).map_err(|e| format!("{}: warmup trap: {e}", cell.key))?;
     }
     for replicate in 0..options.replicates {
+        crate::plan::wait_for_quiet(options.load_gate);
         let watch = Stopwatch::start();
         run.call(&mut store, cell.reps as i32).map_err(|e| format!("{}: timed trap: {e}", cell.key))?;
         let measured = watch.stop();

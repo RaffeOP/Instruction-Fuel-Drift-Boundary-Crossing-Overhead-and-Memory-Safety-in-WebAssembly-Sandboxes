@@ -192,7 +192,7 @@ def calibration_tables() -> None:
                "$\\mathrm{sd}(y)\\sqrt{1-R^2}\\sqrt{(n-1)/n}$. LOCO holds out one cell; LOKO holds out all four builds of a "
                "kernel. Ridge strength is chosen inside each training fold by leave-one-kernel-out search. "
                "$e^{\\mathrm{RMS}}$ is the typical factor by which a LOKO-calibrated budget misses. The last column is the score "
-               "used in an earlier version of this study, the coefficient of variation of $\\mu_\\psi/\\hat\\mu_\\psi$ (uncalibrated: " + f"{cv_psi:.3f}" + "). "
+               "used in an out-of-sample LOKO score: the coefficient of variation of $\\mu_\\psi/\\hat\\mu_\\psi$ (uncalibrated: " + f"{cv_psi:.3f}" + "). "
                "PMU features are the logarithms of L1D load misses, branch mispredictions, and L1D and L2 TLB misses per fuel "
                "unit; native instructions is the logarithm of retired native instructions per fuel unit.")
     header = (" & & \\multicolumn{3}{c}{RMS residual of $\\log\\mu_\\psi$} & \\multicolumn{2}{c}{LOKO} \\\\\n"

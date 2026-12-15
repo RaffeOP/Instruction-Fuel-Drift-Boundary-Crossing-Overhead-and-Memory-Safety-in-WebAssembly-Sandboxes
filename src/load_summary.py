@@ -106,9 +106,10 @@ def main() -> None:
         for r in frame.itertuples())
     caption = ("One-minute load during the gated reruns. Replicate rows use the load recorded immediately before each "
                "replicate or sample; cell rows assign each cell the highest 2-second load sample inside its execution window. "
-               "The admission gate is 3.0 on the 8-core machine, applied before each cell (kperf harness) or each step "
-               "(cross-runtime runners); the last column is the share above it. The V8 runner prints no per-cell lines, so "
-               "it has no cell-window row.")
+               "The admission gate is 3.0 on the 8-core machine, applied before each cell or replicate across internal "
+               "and cross-runtime harnesses (where cell-window maxima conservatively include gate-wait pauses between calls); "
+               "the last column is the share above 3.0. The V8 runner randomizes replicates across kernels rather than "
+               "executing sequential cell windows, so it has no cell-window row.")
     (TABLES / "tab13.tex").write_text(
         "\\begin{table}[t]\n" f"\\caption{{{caption}}}\\label{{tab:load}}\n"
         "\\footnotesize\n\\setlength{\\tabcolsep}{4pt}%\n\\begin{adjustbox}{max width=\\textwidth}%\n"

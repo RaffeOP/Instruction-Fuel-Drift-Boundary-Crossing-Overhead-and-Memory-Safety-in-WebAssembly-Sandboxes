@@ -17,6 +17,7 @@ struct Options {
     out: PathBuf,
     replicates: u32,
     warmup: u32,
+    load_gate: f64,
 }
 
 fn parse_options() -> Result<Options, String> {
@@ -26,6 +27,7 @@ fn parse_options() -> Result<Options, String> {
     let mut out = None;
     let mut replicates = 100;
     let mut warmup = 2;
+    let mut load_gate = 3.0;
     while let Some(flag) = args.next() {
         let value = args.next().ok_or_else(|| format!("missing value for {flag}"))?;
         match flag.as_str() {
@@ -34,6 +36,7 @@ fn parse_options() -> Result<Options, String> {
             "--out" => out = Some(PathBuf::from(value)),
             "--replicates" => replicates = value.parse().map_err(|e| format!("{e}"))?,
             "--warmup" => warmup = value.parse().map_err(|e| format!("{e}"))?,
+            "--load-gate" => load_gate = value.parse().map_err(|e| format!("{e}"))?,
             other => return Err(format!("unknown flag {other}")),
         }
     }
@@ -43,6 +46,7 @@ fn parse_options() -> Result<Options, String> {
         out: out.ok_or("--out required")?,
         replicates,
         warmup,
+        load_gate,
     })
 }
 

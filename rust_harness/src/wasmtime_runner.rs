@@ -79,6 +79,7 @@ fn run_cell(
         run.call(&mut store, cell.reps as i32).map_err(|e| format!("{}: warmup trap: {e}", cell.key))?;
     }
     for replicate in 0..options.replicates {
+        crate::plan::wait_for_quiet(options.load_gate);
         store.set_fuel(FUEL_BUDGET).map_err(|e| format!("{e}"))?;
         let watch = Stopwatch::start();
         run.call(&mut store, cell.reps as i32).map_err(|e| format!("{}: timed trap: {e}", cell.key))?;

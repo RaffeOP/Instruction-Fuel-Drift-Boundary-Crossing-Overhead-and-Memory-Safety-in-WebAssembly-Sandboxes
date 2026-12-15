@@ -6,7 +6,7 @@
  * Imports (WASI calls on paths the timed run never reaches) are satisfied by no-op stubs.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,11 +32,17 @@ function seededRandom(seed) {
   };
 }
 
+function resolveKernelPath(rawPath) {
+  if (existsSync(rawPath)) return rawPath;
+  const idx = rawPath.indexOf("kernels/");
+  return idx >= 0 ? join(PROJECT_ROOT, rawPath.slice(idx)) : rawPath;
+}
+
 function loadPlan() {
   const lines = readFileSync(PLAN_PATH, "utf8").trim().split("\n").slice(1);
   return lines.map((line) => {
     const [kernel, group, optLevel, path, reps] = line.split(",");
-    return { kernel, group, optLevel, path, reps: Number(reps) };
+    return { kernel, group, optLevel, path: resolveKernelPath(path), reps: Number(reps) };
   });
 }
 
@@ -57,7 +63,7 @@ function instantiate(path) {
   return new WebAssembly.Instance(module, stubImports(module)).exports;
 }
 
-const LOAD_GATE = 4;
+const LOAD_GATE = 3;
 const GATE_POLL_MS = 5000;
 const gateSleeper = new Int32Array(new SharedArrayBuffer(4));
 

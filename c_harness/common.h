@@ -10,7 +10,7 @@
 #include <libproc.h>
 #include <unistd.h>
 
-#define R3_LOAD_GATE 4.0
+#define R3_LOAD_GATE 3.0
 #define R3_GATE_POLL_SECONDS 5
 
 /* Blocks until the 1-minute load average is at most R3_LOAD_GATE. Called before each timed replicate. */
@@ -84,6 +84,14 @@ static int r3_load_plan(const char *path, R3Cell *cells, int capacity) {
                    cell->opt_level, cell->path, &cell->reps) != 5) {
             fclose(file);
             return -1;
+        }
+        if (access(cell->path, F_OK) != 0) {
+            const char *rel = strstr(cell->path, "kernels/");
+            if (rel && access(rel, F_OK) == 0) {
+                char buf[512];
+                snprintf(buf, sizeof buf, "%s", rel);
+                snprintf(cell->path, sizeof cell->path, "%s", buf);
+            }
         }
         count++;
     }

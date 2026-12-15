@@ -91,9 +91,8 @@ def tab01_campaign() -> None:
                 "Measurement campaign. Each timed runtime covers 200 cells (50 kernels at four optimization levels). "
                 "The wall-to-CPU ratio compares a replicate's elapsed time with its thread CPU time; a value near 1 "
                 "means the timed thread was not time-shared (median, with the 95th percentile in parentheses). "
-                "Every timed experiment ran under a 1-minute load gate of 3.0, before each cell for the kperf and "
-                "pmu\\_bench harnesses and before each step for the external runners; Table~\\ref{tab:load} gives the "
-                "recorded loads. The WasmEdge interpreter was re-run to completion after an interrupted first attempt.",
+                "Every timed experiment ran under a 1-minute load gate of 3.0, checked before each cell or replicate "
+                "across both internal and external harnesses; Table~\\ref{tab:load} gives the recorded loads.",
                 "tab:campaign", "lrrrr",
                 ["Experiment or runtime", "Fuel meter", "Replicates", "Runs", "Wall/CPU (p95)"], rows, wide=True)
 

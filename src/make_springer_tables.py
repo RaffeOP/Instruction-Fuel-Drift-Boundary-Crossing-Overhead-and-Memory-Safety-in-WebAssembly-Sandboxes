@@ -185,7 +185,7 @@ def write_backend_table(fuel):
     BACKEND_TABLE_PATH.write_text(
         "\\begin{table}[t]\n"
         "\\caption{Kernels whose Winch and Cranelift fuel differ above numerical noise at "
-        "\\texttt{-O2} and \\texttt{-O3}. Cranelift fuel is per repetition of the kernel body, in millions of units; the Winch column gives "
+        "\\texttt{-O2} and \\texttt{-O3}. Cranelift fuel is divided by the kernel-body repetition count (e.g., 24 at \\texttt{-O2} and 13 at \\texttt{-O3} for \\texttt{mem\\_stream\\_copy}, 3 for \\texttt{mem\\_hashtable}, and 1--126 across the PolyBench kernels per \\texttt{timing\\_plan.csv}) and shown in millions of units; the Winch column gives "
         "the signed relative difference $(F_{\\mathrm{Winch}}-F_{\\mathrm{Cranelift}})/F_{\\mathrm{Cranelift}}$. "
         "These 20 cells are the backend disagreements reported in the text; four \\texttt{pb\\_heat\\_3d} cells "
         "differ by eight fuel units (relative difference below $10^{-7}$), and every other cell agrees exactly. In every "

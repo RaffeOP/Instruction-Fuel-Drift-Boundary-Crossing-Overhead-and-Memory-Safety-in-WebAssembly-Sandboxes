@@ -79,6 +79,7 @@ static int time_replicates(const R3Cell *cell, const R3Options *options, wasm_mo
     wasm_function_inst_t run = wasm_runtime_lookup_function(instance, "run");
     uint32_t slots[4] = {0, 0, 0, 0};
     for (unsigned int replicate = 0; replicate < options->replicates; replicate++) {
+        r3_wait_for_quiet();
         slots[0] = cell->reps;
         uint64_t instr0, cycles0, instr1, cycles1;
         r3_hw_counters(&instr0, &cycles0);

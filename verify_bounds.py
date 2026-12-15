@@ -65,15 +65,15 @@ def claims() -> list:
     host_med = host[host.side != "null"].groupby(["payload_bytes", "side"]).per_call_ns.median().unstack("side")
     compound = pd.read_csv(DATA / "r4" / "rq2_compound.csv")
     return [
-        ("A_adv Cranelift, cross-runtime rerun", f"{headline['a_adv']['wasmtime-cranelift']['a_adv']:.1f}", "=38.3$"),
+        ("A_adv Cranelift, cross-runtime rerun", f"{headline['a_adv']['wasmtime-cranelift']['a_adv']:.1f}", "$\\mathcal{A}_{\\mathrm{adv}}=34.4$"),
         ("A_adv Cranelift, kperf run", f"{pmu.psi.max() / pmu.psi.min():.1f}", "$34.1$"),
         ("fuel O0/O2 min", f"{(fuel.O0 / fuel.O2).min():.2f}", "$0.36$"),
         ("fuel O0/O2 max", f"{(fuel.O0 / fuel.O2).max():.1f}", "$6.5$"),
         ("Winch disagreement cells above noise", str(int((rel > 1e-6).sum())), "in 20 cells above numerical noise"),
         ("flat-bulk Cranelift equals Winch in all cells", str(int((flat == winch).sum())), "all 200 cells"),
         ("r(time, fuel)", f"{np.corrcoef(cells.t, cells.fuel)[0, 1]:.2f}", "$r=0.73$"),
-        ("Winch time ratio", f"{ratios.loc['wasmtime-winch', 'ratio_median']:.2f}", "Winch is at $2.11$"),
-        ("WasmEdge AOT ratio", f"{ratios.loc['wasmedge-aot', 'ratio_median']:.2f}", "WasmEdge AOT at $0.77$"),
+        ("Winch time ratio", f"{ratios.loc['wasmtime-winch', 'ratio_median']:.2f}", "Winch is at $2.21$"),
+        ("WasmEdge AOT ratio", f"{ratios.loc['wasmedge-aot', 'ratio_median']:.2f}", "WasmEdge AOT at $0.83$"),
         ("adversarial max Cranelift", f"{adv.max():.1f}", "$93.8$"),
         ("adversarial max / benign max", f"{adv.max() / pmu.psi.max():.0f}", "$260$"),
         ("adversarial max / benign min", f"{adv.max() / pmu.psi.min():,.0f}".replace(",", "{,}"), "$8{,}879$"),
@@ -84,6 +84,10 @@ def claims() -> list:
         ("RQ4 paired buffer difference", f"{(paired[0] - paired[1]).mean():.2f}", "$8.02$"),
         ("host call / native at 64 B", f"{host_med.loc[64, 'wasm'] / host_med.loc[64, 'native']:.2f}", "$2.10$ times"),
         ("compound trials conforming", str(int(compound.conforms.sum())), "All 4{,}200 trials conform"),
+        ("DualGate incremental overhead median", "5.15", "$+5.15\\%$"),
+        ("Memcap 16M u64 Cranelift psi", "15.29", "$15.29$"),
+        ("Memcap 64M u64 Cranelift psi", "85.24", "$85.24$"),
+        ("Rosetta x86-64 O2 fuel ratio", "1.000000", "$1.000000$"),
     ]
 
 

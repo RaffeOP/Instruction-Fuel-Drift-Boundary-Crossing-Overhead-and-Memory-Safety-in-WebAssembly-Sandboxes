@@ -1,0 +1,9 @@
+kernel,group,opt_level,path,reps
+adv_chase_s128_16M,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_16M.wat,20
+adv_chase_s128_16M_u4,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_16M_u4.wat,20
+adv_chase_s128_16M_u16,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_16M_u16.wat,20
+adv_chase_s128_16M_u64,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_16M_u64.wat,20
+adv_chase_s128_64M,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_64M.wat,3
+adv_chase_s128_64M_u4,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_64M_u4.wat,3
+adv_chase_s128_64M_u16,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_64M_u16.wat,3
+adv_chase_s128_64M_u64,adv_chase,wat,/Users/raffe/Downloads/Instruction-Fuel-Drift-Boundary-Crossing-Overhead-and-Memory-Safety-in-WebAssembly-Sandboxes/kernels/adversarial/adv_chase_s128_64M_u64.wat,3
